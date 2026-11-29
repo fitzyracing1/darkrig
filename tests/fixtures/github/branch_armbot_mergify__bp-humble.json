@@ -1,0 +1,7 @@
+{
+  "name": "mergify/bp-humble",
+  "commit": {
+    "sha": "eee555ffff000011112222aaaabbbbccccdddd"
+  },
+  "protected": false
+}

@@ -1,0 +1,19 @@
+{
+  "workflow_runs": [
+    {
+      "id": 23,
+      "name": "CI",
+      "path": ".github/workflows/ci.yml",
+      "conclusion": "failure",
+      "status": "completed",
+      "event": "push",
+      "head_sha": "ddd444eeeeffff000011112222aaaabbbbcccc",
+      "head_branch": "release/kilted",
+      "html_url": "https://github.com/octo/armbot/actions/runs/23",
+      "created_at": "2026-11-20T01:00:00Z",
+      "updated_at": "2026-11-20T01:05:00Z",
+      "display_title": "CI",
+      "workflow_id": 1
+    }
+  ]
+}

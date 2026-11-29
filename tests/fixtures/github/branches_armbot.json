@@ -1,0 +1,58 @@
+[
+  {
+    "name": "main",
+    "commit": {
+      "sha": "aaa111bbbbccccddddeeeeffff000011112222"
+    },
+    "protected": false
+  },
+  {
+    "name": "humble",
+    "commit": {
+      "sha": "bbb222ccccddddeeeeffff000011112222aaaa"
+    },
+    "protected": false
+  },
+  {
+    "name": "foxy",
+    "commit": {
+      "sha": "ccc333ddddeeeeffff000011112222aaaabbbb"
+    },
+    "protected": false
+  },
+  {
+    "name": "release/kilted",
+    "commit": {
+      "sha": "ddd444eeeeffff000011112222aaaabbbbcccc"
+    },
+    "protected": false
+  },
+  {
+    "name": "mergify/bp-humble",
+    "commit": {
+      "sha": "eee555ffff000011112222aaaabbbbccccdddd"
+    },
+    "protected": false
+  },
+  {
+    "name": "feature/new-ik",
+    "commit": {
+      "sha": "fff666000011112222aaaabbbbccccddddeeee"
+    },
+    "protected": false
+  },
+  {
+    "name": "abi-test/rmw",
+    "commit": {
+      "sha": "111aaa222bbb333ccc444ddd555eee666fff77"
+    },
+    "protected": false
+  },
+  {
+    "name": "rcl-break",
+    "commit": {
+      "sha": "222bbb333ccc444ddd555eee666fff777aaa88"
+    },
+    "protected": false
+  }
+]

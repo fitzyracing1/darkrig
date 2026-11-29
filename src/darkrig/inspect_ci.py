@@ -1,4 +1,4 @@
-"""Read a repo's workflows and its latest default-branch Actions run."""
+"""Read a repo's workflows and the latest Actions run on a given branch."""
 
 from __future__ import annotations
 
@@ -7,19 +7,23 @@ import zipfile
 from typing import Any, Optional
 
 from .errors import GitHubError
-from .github import GitHub
+from .github import GitHub, quote_segment
 
 
-def repo_overview(gh: GitHub, owner: str, repo: str, item: Optional[dict[str, Any]] = None) -> dict[str, Any]:
+def repo_overview(
+    gh: GitHub,
+    owner: str,
+    repo: str,
+    item: Optional[dict[str, Any]] = None,
+    branch: Optional[str] = None,
+) -> dict[str, Any]:
     data = item or gh.get(f"/repos/{owner}/{repo}")
+    # If `item` was a branch record it has no default_branch; always fetch the repo when needed.
+    if not data.get("default_branch") and item is not None:
+        data = gh.get(f"/repos/{owner}/{repo}")
     default_branch = data.get("default_branch") or "main"
-    head_sha = None
-    try:
-        branch = gh.get(f"/repos/{owner}/{repo}/branches/{default_branch}")
-        commit = branch.get("commit") or {}
-        head_sha = (commit.get("sha") if isinstance(commit, dict) else None) or None
-    except GitHubError:
-        head_sha = None
+    target = branch or default_branch
+    head_sha = branch_sha(gh, owner, repo, target)
     return {
         "repo": data.get("full_name") or f"{owner}/{repo}",
         "name": data.get("name") or repo,
@@ -34,6 +38,19 @@ def repo_overview(gh: GitHub, owner: str, repo: str, item: Optional[dict[str, An
         "topics": data.get("topics") or [],
         "fork": bool(data.get("fork")),
     }
+
+
+def branch_sha(gh: GitHub, owner: str, repo: str, branch: str) -> Optional[str]:
+    try:
+        info = gh.get(f"/repos/{owner}/{repo}/branches/{quote_segment(branch)}")
+    except GitHubError:
+        return None
+    commit = info.get("commit") or {}
+    return (commit.get("sha") if isinstance(commit, dict) else None) or None
+
+
+def list_branches(gh: GitHub, owner: str, repo: str) -> list[dict[str, Any]]:
+    return list(gh.iter_branches(owner, repo))
 
 
 def list_workflow_paths(gh: GitHub, owner: str, repo: str, ref: str) -> list[str]:

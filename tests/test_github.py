@@ -3,7 +3,7 @@ import os
 import pytest
 
 from darkrig.errors import AuthError, DarkrigError, UPSTREAM_PR_FORBIDDEN
-from darkrig.github import GitHub, parse_repo, redact, token_from_env
+from darkrig.github import GitHub, parse_repo, quote_segment, redact, token_from_env
 
 
 def test_parse_repo():
@@ -36,3 +36,8 @@ def test_client_refuses_to_post_pulls():
     # token must not appear in the error
     err = DarkrigError.__new__(DarkrigError)
     assert "dummy" not in UPSTREAM_PR_FORBIDDEN
+
+
+def test_quote_segment_encodes_slashes():
+    assert quote_segment("release/kilted") == "release%2Fkilted"
+    assert quote_segment("main") == "main"

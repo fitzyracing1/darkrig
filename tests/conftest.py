@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from typing import Any, Callable
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 import pytest
 
@@ -60,14 +60,18 @@ class FakeGitHub:
         return Response(status, {"content-type": "application/json"}, data)
 
     def _lookup(self, method: str, path: str, query: str) -> tuple[int, Any]:
-        if (method, path, query) in self.query_routes:
-            return self.query_routes[(method, path, query)]
-        # allow matching without param order
-        for (m, p, q), value in self.query_routes.items():
-            if m == method and p == path and _qs_equal(q, query):
-                return value
-        if (method, path) in self.routes:
-            return self.routes[(method, path)]
+        paths = [path]
+        decoded = unquote(path)
+        if decoded != path:
+            paths.append(decoded)
+        for candidate in paths:
+            if (method, candidate, query) in self.query_routes:
+                return self.query_routes[(method, candidate, query)]
+            for (m, p, q), value in self.query_routes.items():
+                if m == method and p == candidate and _qs_equal(q, query):
+                    return value
+            if (method, candidate) in self.routes:
+                return self.routes[(method, candidate)]
         return 404, {"message": "Not Found"}
 
     def client(self, token: str = "test-token") -> GitHub:
@@ -114,3 +118,61 @@ def seed_api(api: FakeGitHub) -> FakeGitHub:
     api.add("GET", "/repos/octo/darkbot/contents/.github/workflows/ci.yml", load_json("file_ci.yml.json"))
     api.add("GET", "/repos/octo/darkbot/contents/.github/workflows/publish.yml", load_json("file_publish.yml.json"))
     return api
+
+
+def seed_armbot_routes(api: FakeGitHub) -> FakeGitHub:
+    """Recorded official/distro lines plus feature, abi-test, -break, and mergify branches."""
+    repo = load_json("repo_armbot.json")
+    api.add("GET", "/repos/octo/armbot", repo)
+    api.add("GET", "/repos/octo/armbot/branches", load_json("branches_armbot.json"))
+    for raw, fixture in (
+        ("main", "branch_armbot_main.json"),
+        ("humble", "branch_armbot_humble.json"),
+        ("foxy", "branch_armbot_foxy.json"),
+        ("release/kilted", "branch_armbot_release__kilted.json"),
+        ("mergify/bp-humble", "branch_armbot_mergify__bp-humble.json"),
+        ("feature/new-ik", "branch_armbot_feature__new-ik.json"),
+        ("abi-test/rmw", "branch_armbot_abi-test__rmw.json"),
+        ("rcl-break", "branch_armbot_rcl-break.json"),
+    ):
+        api.add("GET", f"/repos/octo/armbot/branches/{raw}", load_json(fixture))
+        api.add(
+            "GET",
+            "/repos/octo/armbot/contents/.github/workflows",
+            load_json("workflows_armbot.json"),
+            query=f"ref={raw}",
+        )
+    # fallback without query so list_workflow_paths still hits
+    api.add(
+        "GET",
+        "/repos/octo/armbot/contents/.github/workflows",
+        load_json("workflows_armbot.json"),
+    )
+    run_map = {
+        "main": "runs_armbot_main.json",
+        "humble": "runs_armbot_humble.json",
+        "foxy": "runs_armbot_foxy.json",
+        "release/kilted": "runs_armbot_release_kilted.json",
+        "mergify/bp-humble": "runs_armbot_mergify.json",
+    }
+    for branch, fixture in run_map.items():
+        api.add(
+            "GET",
+            "/repos/octo/armbot/actions/runs",
+            load_json(fixture),
+            query=f"branch={branch}&per_page=30",
+        )
+    api.add("GET", "/user", {"login": "fitzyracing1", "id": 1})
+    api.add("GET", "/repos/octo/armbot/contents/.github/workflows/ci.yml", load_json("file_ci.yml.json"))
+    api.add(
+        "GET",
+        "/repos/octo/armbot/contents/.github/workflows/publish.yml",
+        load_json("file_publish.yml.json"),
+    )
+    return api
+
+
+@pytest.fixture
+def armbot_api(api: FakeGitHub) -> FakeGitHub:
+    return seed_armbot_routes(api)
+

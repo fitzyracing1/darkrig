@@ -15,6 +15,12 @@ from . import __version__
 from .errors import AuthError, DarkrigError, GitHubError, UPSTREAM_PR_FORBIDDEN
 
 DEFAULT_API = "https://api.github.com"
+
+
+def quote_segment(value: str) -> str:
+    """URL-encode a path segment (branch names may contain slashes)."""
+    return urllib.parse.quote(str(value), safe="")
+
 USER_AGENT = f"darkrig/{__version__}"
 TOKEN_ENV = "GITHUB_TOKEN"
 
@@ -158,6 +164,23 @@ class GitHub:
                 return
             page += 1
             self.sleep(0.4)
+
+    def iter_branches(self, owner: str, repo: str, *, per_page: int = 100, max_pages: int = 20):
+        """Yield branch objects. Stops at empty/short pages or max_pages."""
+        page = 1
+        while page <= max_pages:
+            data = self.get(
+                f"/repos/{owner}/{repo}/branches",
+                params={"per_page": str(per_page), "page": str(page)},
+            )
+            if not isinstance(data, list) or not data:
+                return
+            for item in data:
+                yield item
+            if len(data) < per_page:
+                return
+            page += 1
+            self.sleep(0.15)
 
     def get_file_text(self, owner: str, repo: str, path: str, ref: str) -> tuple[str, str]:
         """Return (decoded_text, sha) for a file at ref."""
