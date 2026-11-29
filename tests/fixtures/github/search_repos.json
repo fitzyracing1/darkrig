@@ -1,0 +1,80 @@
+{
+  "total_count": 3,
+  "incomplete_results": false,
+  "items": [
+    {
+      "full_name": "octo/darkbot",
+      "name": "darkbot",
+      "html_url": "https://github.com/octo/darkbot",
+      "description": "A retired Discord bot",
+      "default_branch": "main",
+      "pushed_at": "2026-11-20T00:00:00Z",
+      "updated_at": "2026-11-20T00:00:00Z",
+      "archived": false,
+      "fork": false,
+      "stargazers_count": 12,
+      "language": "Python",
+      "topics": [
+        "discord-bot",
+        "bot"
+      ],
+      "owner": {
+        "login": "octo"
+      }
+    },
+    {
+      "full_name": "octo/greenie",
+      "name": "greenie",
+      "html_url": "https://github.com/octo/greenie",
+      "description": "A healthy library",
+      "default_branch": "main",
+      "pushed_at": "2026-11-28T00:00:00Z",
+      "updated_at": "2026-11-28T00:00:00Z",
+      "archived": false,
+      "fork": false,
+      "stargazers_count": 8,
+      "language": "Python",
+      "topics": [],
+      "owner": {
+        "login": "octo"
+      }
+    },
+    {
+      "full_name": "octo/stalebot",
+      "name": "stalebot",
+      "html_url": "https://github.com/octo/stalebot",
+      "description": "Abandoned Telegram bot",
+      "default_branch": "master",
+      "pushed_at": "2023-01-15T00:00:00Z",
+      "updated_at": "2023-01-15T00:00:00Z",
+      "archived": false,
+      "fork": false,
+      "stargazers_count": 40,
+      "language": "Python",
+      "topics": [
+        "telegram-bot"
+      ],
+      "owner": {
+        "login": "octo"
+      }
+    },
+    {
+      "full_name": "someone/forkbot",
+      "name": "forkbot",
+      "fork": true,
+      "default_branch": "main",
+      "pushed_at": "2026-11-01T00:00:00Z",
+      "description": "a bot fork",
+      "topics": [
+        "bot"
+      ],
+      "owner": {
+        "login": "someone"
+      },
+      "html_url": "https://github.com/someone/forkbot",
+      "stargazers_count": 0,
+      "language": "Python",
+      "archived": false
+    }
+  ]
+}

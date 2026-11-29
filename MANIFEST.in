@@ -1,0 +1,5 @@
+include LICENSE
+include README.md
+include examples/seed-catalog.yaml
+
+recursive-include tests *

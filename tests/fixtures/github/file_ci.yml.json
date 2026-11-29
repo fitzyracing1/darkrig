@@ -1,0 +1,8 @@
+{
+  "name": "ci.yml",
+  "path": ".github/workflows/ci.yml",
+  "sha": "file.githubwor",
+  "encoding": "base64",
+  "content": "bmFtZTogQ0kKb246IFtwdXNoXQpqb2JzOgogIHRlc3Q6CiAgICBydW5zLW9uOiB1YnVudHUtbGF0ZXN0CiAgICBzdGVwczoKICAgICAgLSBydW46IHB5dGVzdAo=",
+  "type": "file"
+}

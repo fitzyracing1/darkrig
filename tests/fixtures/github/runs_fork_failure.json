@@ -1,0 +1,19 @@
+{
+  "workflow_runs": [
+    {
+      "id": 98,
+      "name": "CI",
+      "path": ".github/workflows/ci.yml",
+      "conclusion": "failure",
+      "status": "completed",
+      "event": "push",
+      "head_sha": "badsha",
+      "head_branch": "try/fix-ci",
+      "html_url": "https://github.com/fitzyracing1/darkbot/actions/runs/98",
+      "created_at": "2026-11-20T01:00:00Z",
+      "updated_at": "2026-11-20T01:05:00Z",
+      "display_title": "CI",
+      "workflow_id": 1
+    }
+  ]
+}

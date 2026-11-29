@@ -1,0 +1,8 @@
+{
+  "name": "publish.yml",
+  "path": ".github/workflows/publish.yml",
+  "sha": "file.githubwor",
+  "encoding": "base64",
+  "content": "bmFtZTogUHVibGlzaApvbjoKICByZWxlYXNlOgogICAgdHlwZXM6IFtwdWJsaXNoZWRdCmpvYnM6CiAgcHlwaToKICAgIHJ1bnMtb246IHVidW50dS1sYXRlc3QKICAgIHN0ZXBzOgogICAgICAtIHJ1bjogdHdpbmUgdXBsb2FkIGRpc3QvKgo=",
+  "type": "file"
+}

@@ -1,0 +1,14 @@
+
+===== test ===
++ pytest
+=========================== test session starts ============================
+collected 3 items
+test_app.py::test_ok PASSED
+test_app.py::test_broken FAILED
+================================ FAILURES =================================
+_______________________________ test_broken _______________________________
+AssertionError: expected 2 == 3
+=========================== short test summary ============================
+FAILED test_app.py::test_broken - AssertionError
+======================== 1 failed, 2 passed in 0.10s ======================
+Error: Process completed with exit code 1.

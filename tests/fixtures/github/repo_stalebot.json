@@ -1,0 +1,18 @@
+{
+  "full_name": "octo/stalebot",
+  "name": "stalebot",
+  "owner": {
+    "login": "octo"
+  },
+  "html_url": "https://github.com/octo/stalebot",
+  "archived": false,
+  "fork": false,
+  "language": "Python",
+  "description": "Abandoned Telegram bot",
+  "default_branch": "master",
+  "pushed_at": "2023-01-15T00:00:00Z",
+  "stargazers_count": 40,
+  "topics": [
+    "telegram-bot"
+  ]
+}

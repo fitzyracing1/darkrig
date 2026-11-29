@@ -1,0 +1,19 @@
+{
+  "full_name": "octo/darkbot",
+  "name": "darkbot",
+  "owner": {
+    "login": "octo"
+  },
+  "html_url": "https://github.com/octo/darkbot",
+  "archived": false,
+  "fork": false,
+  "language": "Python",
+  "description": "A retired Discord bot",
+  "default_branch": "main",
+  "pushed_at": "2026-11-20T00:00:00Z",
+  "stargazers_count": 12,
+  "topics": [
+    "discord-bot",
+    "bot"
+  ]
+}

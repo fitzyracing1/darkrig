@@ -1,0 +1,18 @@
+{
+  "full_name": "fitzyracing1/darkbot",
+  "name": "darkbot",
+  "owner": {
+    "login": "fitzyracing1"
+  },
+  "html_url": "https://github.com/fitzyracing1/darkbot",
+  "description": "fork",
+  "default_branch": "main",
+  "pushed_at": "2026-11-29T00:00:00Z",
+  "archived": false,
+  "fork": true,
+  "stargazers_count": 0,
+  "language": "Python",
+  "topics": [
+    "discord-bot"
+  ]
+}
