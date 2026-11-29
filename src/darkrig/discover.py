@@ -136,18 +136,25 @@ def inspect_repo(gh: GitHub, item: dict[str, Any], *, with_logs: bool = False) -
 def build_fixture(
     overview: dict[str, Any],
     workflows: list[str],
-    last_run: dict[str, Any],
-    failure_class: str,
+    last_run: Optional[dict[str, Any]],
+    failure_class: Optional[str],
     logs_available: bool,
+    branch: Optional[str] = None,
 ) -> dict[str, Any]:
+    from .branches import ci_state
+
     repo = overview["repo"]
+    default_branch = overview["default_branch"]
+    inspected = branch or default_branch
+    run = last_run or None
     return {
-        "id": fixture_id(repo),
+        "id": fixture_id(repo, inspected, default_branch=default_branch),
         "repo": repo,
         "html_url": overview["html_url"],
         "description": overview.get("description") or "",
-        "default_branch": overview["default_branch"],
-        "head_sha": overview.get("head_sha") or last_run.get("head_sha"),
+        "default_branch": default_branch,
+        "branch": inspected,
+        "head_sha": overview.get("head_sha") or (run or {}).get("head_sha"),
         "pushed_at": overview.get("pushed_at"),
         "archived": bool(overview.get("archived")),
         "stargazers_count": overview.get("stargazers_count") or 0,
@@ -155,7 +162,8 @@ def build_fixture(
         "topics": overview.get("topics") or [],
         "is_bot": looks_like_bot(overview),
         "workflows": workflows,
-        "last_run": last_run,
+        "last_run": run,
+        "ci_state": ci_state(run),
         "failure_class": failure_class,
         "logs_available": logs_available,
         "ingested_at": utcnow(),

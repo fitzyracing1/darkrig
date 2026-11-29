@@ -1,0 +1,19 @@
+{
+  "full_name": "octo/armbot",
+  "name": "armbot",
+  "owner": {
+    "login": "octo"
+  },
+  "html_url": "https://github.com/octo/armbot",
+  "archived": false,
+  "fork": false,
+  "language": "Python",
+  "description": "A ROS 2 arm robot",
+  "default_branch": "main",
+  "pushed_at": "2026-11-20T00:00:00Z",
+  "stargazers_count": 4,
+  "topics": [
+    "ros2",
+    "robot"
+  ]
+}

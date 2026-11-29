@@ -21,6 +21,8 @@ def export_instances(catalog: dict[str, Any]) -> dict[str, Any]:
                 "html_url": fixture.get("html_url"),
                 "head_sha": fixture.get("head_sha") or last.get("head_sha"),
                 "default_branch": fixture.get("default_branch"),
+                "branch": fixture.get("branch") or fixture.get("default_branch"),
+                "ci_state": fixture.get("ci_state") or _ci_state(last),
                 "problem_statement": _problem(fixture),
                 "last_run": last,
                 "failure_class": fixture.get("failure_class"),
@@ -50,16 +52,33 @@ def export_to(path: Optional[Path], catalog_path: Path) -> dict[str, Any]:
     return payload
 
 
+def _ci_state(last: dict[str, Any]) -> str:
+    from .branches import ci_state
+
+    return ci_state(last or None)
+
+
 def _problem(fixture: dict[str, Any]) -> str:
     repo = fixture.get("repo")
     last = fixture.get("last_run") or {}
+    branch = fixture.get("branch") or fixture.get("default_branch") or "the default branch"
+    state = fixture.get("ci_state") or _ci_state(last)
     klass = fixture.get("failure_class") or "unknown"
     url = last.get("html_url") or fixture.get("html_url") or ""
+    if state == "no_runs":
+        return (
+            f"GitHub Actions on {repo} branch {branch} has no completed run of a "
+            f"workflow that still exists on that branch (state=no_runs). Produce a "
+            f"fix on a disposable try/fix-* branch of a fork you own, cut from {branch}. "
+            f"Success is a lit fork CI run plus a clean fakegreen scan of the diff "
+            f"(no skipped tests or weakened assertions). Do not open an upstream "
+            f"pull request."
+        )
     return (
-        f"Default-branch GitHub Actions on {repo} is dark: the latest completed "
+        f"GitHub Actions on {repo} branch {branch} is dark: the latest completed "
         f"run of a still-present workflow concluded {last.get('conclusion') or 'failure'} "
-        f"(class={klass}). Run URL: {url}. Produce a fix on a disposable try/fix-* "
-        f"branch of a fork you own. Success is a lit fork CI run plus a clean fakegreen "
-        f"scan of the diff (no skipped tests or weakened assertions). Do not open an "
-        f"upstream pull request."
+        f"(class={klass}, state={state}). Run URL: {url}. Produce a fix on a disposable "
+        f"try/fix-* branch of a fork you own, cut from {branch}. Success is a lit fork "
+        f"CI run plus a clean fakegreen scan of the diff (no skipped tests or weakened "
+        f"assertions). Do not open an upstream pull request."
     )

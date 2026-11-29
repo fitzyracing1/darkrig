@@ -2,7 +2,7 @@
 
 Turn abandoned or **dark-CI** GitHub repos — including retired bots and agents — into disposable fixtures for coding-agent work.
 
-A default-branch Actions light is **dark** when the latest completed run of a workflow that still exists on that branch concluded `failure`. darkrig discovers those repos, snapshots them into a local catalog, plans a `try/fix-*` branch on a **fork you own**, and judges a fix with two rules: the fork CI must go **lit**, and [`fakegreen`](https://github.com/fitzyracing1/fakegreen) must report a clean diff (no skipped tests or weakened assertions).
+An Actions light is **dark** when the latest completed run of a workflow that still exists on that branch concluded `failure`. A branch with no completed run of a still-present workflow is stored as **`no_runs`**, which is distinct from `dark`. darkrig discovers those repos and official/distro lines, snapshots them into a local catalog, plans a `try/fix-*` branch on a **fork you own**, and judges a fix with two rules: the fork CI must go **lit**, and [`fakegreen`](https://github.com/fitzyracing1/fakegreen) must report a clean diff (no skipped tests or weakened assertions).
 
 **darkrig will never open an upstream pull request.** Forks and branches are created only if you pass `--execute`.
 
@@ -21,16 +21,26 @@ export GITHUB_TOKEN=...   # darkrig never prints this
 # Find public repos whose latest default-branch Actions run concluded failure.
 darkrig discover --query 'topic:discord-bot is:public' --stale-days 365 --bots --limit 20 --write
 
-# Snapshot one repo (SHA, workflows, last run, failure class from logs when they still exist).
-darkrig ingest owner/repo --require-failure
+# Walk official/distro lines of one repo (main/master, ROS distros, release/*, stable/beta).
+# Feature-branch piles are skipped. abi-test/* and names ending -break are skipped;
+# mergify/* backports are skipped unless you pass --include-mergify.
+darkrig discover --branches --repo moveit/moveit2 --release-lines --max-branches 20 --write
 
-# Show the local catalog (default: ./darkrig-catalog.yaml).
+# Snapshot one repo or branch (SHA, workflows, last run, ci_state). --branch is repeatable.
+# The default branch keeps the owner__repo fixture id; other lines use owner__repo__branch.
+darkrig ingest owner/repo --require-failure
+darkrig ingest moveit/moveit2 --branch main --branch humble
+
+# Show the local catalog (default: ./darkrig-catalog.yaml). list/status show dark and no_runs.
 darkrig list
 darkrig status owner/repo --refresh
+darkrig status moveit/moveit2 --branch main
 
 # Print a plan for a disposable try/fix-* branch on a fork you own.
 # Creates nothing unless you pass --execute.
+# --base-branch cuts the fork branch from that upstream line instead of the default branch.
 darkrig try owner/repo --topic ci
+darkrig try moveit/moveit2 --base-branch main --topic ci
 darkrig try owner/repo --topic ci --execute    # your fork only; deploy/publish workflows disabled there
 
 # After a fix is pushed to the fork branch: lit CI + clean fakegreen scan.
@@ -48,6 +58,14 @@ darkrig export --out eval.json --catalog examples/seed-catalog.yaml
 
 This catalog will go stale. Re-run `darkrig status --refresh` or `discover` before treating it as a live bench.
 
+## Branch lines
+
+By default `discover --branches` only walks official and distro lines: `main`, `master`, `rolling`, ROS distro names (including `humble`, `jazzy`, `kilted`, `lyrical`, and the older releases), `release/*`, and `stable`/`beta`. It will not walk a pile of feature branches. A line with no completed Actions run is cataloged as `no_runs`, not `dark`.
+
+`try --base-branch NAME` cuts the disposable fork branch from that line. darkrig still creates nothing unless you pass `--execute`, and it will never open an upstream pull request.
+
+Real example, verified via the GitHub API on 2026-11-29 (America/New_York): [moveit/moveit2](https://github.com/moveit/moveit2) `main` is **dark**. The latest completed Actions run of a workflow that still exists on `main` concluded `failure` ([run 46197815690](https://github.com/moveit/moveit2/actions/runs/46197815690), the `docker` workflow, 2026-11-28 6:31 PM ET).
+
 ## How this is meant to be used
 
 This is the [throwaway-fix-branches](https://github.com/fitzyracing1/fakegreen) style of work, packaged as a catalog:
@@ -59,7 +77,7 @@ This is the [throwaway-fix-branches](https://github.com/fitzyracing1/fakegreen) 
 
 ## Limitations
 
-- GitHub has no “CI is red” search filter. `discover` searches public repos and then probes Actions, which is API-heavy and will miss repos with no workflow history.
+- GitHub has no “CI is red” search filter. `discover` searches public repos and then probes Actions, which is API-heavy and will miss repos with no workflow history. `discover --branches` lists branches and then probes official lines, so very large repos can still be API-heavy even though feature branches are not inspected.
 - Many dark lights are unfixable from a fork (missing secrets, org runners, expired third-party services, flaky tests).
 - Replaying a still-dark, unfixed repo has no gold patch; fakegreen is the anti-cheat check, not a correctness oracle.
 - `failure_class` is a keyword heuristic over logs, not a guaranteed diagnosis.

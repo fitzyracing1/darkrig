@@ -52,8 +52,17 @@ def save(path: Path, data: dict[str, Any]) -> None:
     )
 
 
-def fixture_id(repo: str) -> str:
-    return repo.replace("/", "__")
+def fixture_id(
+    repo: str,
+    branch: Optional[str] = None,
+    *,
+    default_branch: Optional[str] = None,
+) -> str:
+    """Stable catalog id. The default branch keeps owner__repo for compatibility."""
+    base = repo.replace("/", "__")
+    if not branch or (default_branch is not None and branch == default_branch):
+        return base
+    return f"{base}__{branch.replace('/', '__')}"
 
 
 def upsert(data: dict[str, Any], fixture: dict[str, Any]) -> dict[str, Any]:
@@ -66,9 +75,47 @@ def upsert(data: dict[str, Any], fixture: dict[str, Any]) -> dict[str, Any]:
     return data
 
 
-def get(data: dict[str, Any], repo: str) -> Optional[dict[str, Any]]:
+def get(
+    data: dict[str, Any],
+    repo: str,
+    branch: Optional[str] = None,
+) -> Optional[dict[str, Any]]:
+    if branch:
+        key = fixture_id(repo, branch)
+        for fixture in data.get("fixtures") or []:
+            if fixture.get("id") == key:
+                return fixture
+            if fixture.get("repo") == repo and fixture.get("branch") == branch:
+                return fixture
+        # Default-branch fixtures keep the unsuffixed id.
+        key_default = fixture_id(repo)
+        for fixture in data.get("fixtures") or []:
+            if fixture.get("id") == key_default and fixture.get("repo") == repo:
+                inspected = fixture.get("branch") or fixture.get("default_branch")
+                if inspected == branch:
+                    return fixture
+        return None
     key = fixture_id(repo)
     for fixture in data.get("fixtures") or []:
-        if fixture.get("id") == key or fixture.get("repo") == repo:
+        if fixture.get("id") == key:
+            return fixture
+    for fixture in data.get("fixtures") or []:
+        if fixture.get("repo") != repo:
+            continue
+        inspected = fixture.get("branch") or fixture.get("default_branch")
+        if inspected and fixture.get("default_branch") and inspected == fixture.get("default_branch"):
             return fixture
     return None
+
+
+def fixtures_for(
+    data: dict[str, Any],
+    repo: Optional[str] = None,
+    branch: Optional[str] = None,
+) -> list[dict[str, Any]]:
+    items = list(data.get("fixtures") or [])
+    if repo:
+        items = [fx for fx in items if fx.get("repo") == repo]
+    if branch:
+        items = [fx for fx in items if (fx.get("branch") or fx.get("default_branch")) == branch]
+    return items

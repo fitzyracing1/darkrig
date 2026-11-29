@@ -60,17 +60,21 @@ def plan_try(
     fork_owner: Optional[str] = None,
     topic: Optional[str] = None,
     branch: Optional[str] = None,
+    base_branch: Optional[str] = None,
 ) -> dict[str, Any]:
     owner, name = parse_repo(spec)
-    overview = repo_overview(gh, owner, name)
+    overview = repo_overview(gh, owner, name, branch=base_branch)
     if not fork_owner:
         fork_owner = gh.get_authenticated_user()["login"]
     branch = branch or branch_name(topic)
-    paths = list_workflow_paths(gh, owner, name, overview["default_branch"])
+    source = base_branch or overview["default_branch"]
+    if base_branch and not overview.get("head_sha"):
+        raise DarkrigError(f"{overview['repo']} has no branch {base_branch}")
+    paths = list_workflow_paths(gh, owner, name, source)
     deploy_paths: list[str] = []
     for path in paths:
         try:
-            text, _sha = gh.get_file_text(owner, name, path, overview["default_branch"])
+            text, _sha = gh.get_file_text(owner, name, path, source)
         except Exception:
             text = ""
         if looks_like_deploy(path, text):
@@ -79,6 +83,7 @@ def plan_try(
         "upstream": overview["repo"],
         "upstream_url": overview["html_url"],
         "default_branch": overview["default_branch"],
+        "base_branch": source,
         "base_sha": overview.get("head_sha"),
         "fork_owner": fork_owner,
         "fork": f"{fork_owner}/{name}",
@@ -97,12 +102,17 @@ def format_plan(plan: dict[str, Any], *, execute: bool = False) -> str:
         lines.append("execute plan: will create the fork (if needed) and branch on the fork you own")
     else:
         lines.append("dry run: no forks or branches will be created (pass --execute to perform the plan)")
-    lines.append(f"upstream: {plan['upstream']} @ {plan.get('base_sha') or 'unknown sha'}")
+    lines.append(
+        f"upstream: {plan['upstream']} @ {plan.get('base_sha') or 'unknown sha'} "
+        f"(base branch: {plan.get('base_branch') or plan.get('default_branch')})"
+    )
     lines.append(f"fork:     {plan['fork']}")
     lines.append(f"branch:   {plan['branch']}")
     lines.append("steps:")
     lines.append(f"  1. fork {plan['upstream']} to {plan['fork_owner']} if that fork does not already exist")
-    lines.append(f"  2. create branch {plan['branch']} on the fork from {plan.get('base_sha') or 'the default branch tip'}")
+    base_label = plan.get("base_branch") or plan.get("default_branch") or "the default branch tip"
+    sha_label = plan.get("base_sha") or f"the tip of {base_label}"
+    lines.append(f"  2. create branch {plan['branch']} on the fork from {base_label} @ {sha_label}")
     if plan.get("deploy_workflows"):
         names = ", ".join(plan["deploy_workflows"])
         lines.append(f"  3. disable deploy/publish workflows on that fork branch only: {names}")
