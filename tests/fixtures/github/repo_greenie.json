@@ -1,0 +1,16 @@
+{
+  "full_name": "octo/greenie",
+  "name": "greenie",
+  "owner": {
+    "login": "octo"
+  },
+  "html_url": "https://github.com/octo/greenie",
+  "archived": false,
+  "fork": false,
+  "language": "Python",
+  "description": "A healthy library",
+  "default_branch": "main",
+  "pushed_at": "2026-11-28T00:00:00Z",
+  "stargazers_count": 8,
+  "topics": []
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "type": "file",
+    "name": "ci.yml",
+    "path": ".github/workflows/ci.yml"
+  },
+  {
+    "type": "file",
+    "name": "publish.yml",
+    "path": ".github/workflows/publish.yml"
+  }
+]

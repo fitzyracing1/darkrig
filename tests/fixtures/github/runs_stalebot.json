@@ -1,0 +1,19 @@
+{
+  "workflow_runs": [
+    {
+      "id": 31,
+      "name": "CI",
+      "path": ".github/workflows/ci.yml",
+      "conclusion": "failure",
+      "status": "completed",
+      "event": "push",
+      "head_sha": "sss111bbbbccccddddeeeeffff000011112222",
+      "head_branch": "master",
+      "html_url": "https://github.com/octo/stalebot/actions/runs/31",
+      "created_at": "2023-01-15T01:00:00Z",
+      "updated_at": "2023-01-15T01:05:00Z",
+      "display_title": "CI",
+      "workflow_id": 1
+    }
+  ]
+}

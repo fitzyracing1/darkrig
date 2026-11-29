@@ -1,0 +1,795 @@
+version: 1
+updated_at: '2026-11-29T09:15:13Z'
+fixtures:
+- id: Aias00__agent-task-orchestrator
+  repo: Aias00/agent-task-orchestrator
+  html_url: https://github.com/Aias00/agent-task-orchestrator
+  description: Recoverable long-task orchestration across coding agents, with durable
+    workflows, independent acceptance, process traces and bounded recovery.
+  default_branch: main
+  head_sha: db584e155291205a76623c4c92eadf02cbea48d4
+  pushed_at: '2026-11-29T09:06:15Z'
+  archived: false
+  stargazers_count: 7
+  language: Python
+  topics: []
+  is_bot: true
+  workflows:
+  - .github/workflows/test.yml
+  last_run:
+    id: 46214398020
+    name: Tests
+    path: .github/workflows/test.yml
+    conclusion: failure
+    status: completed
+    event: push
+    head_sha: c211bb283c592940c2a945a9cdff5b4a57ba9d7d
+    head_branch: main
+    html_url: https://github.com/Aias00/agent-task-orchestrator/actions/runs/46214398020
+    created_at: '2026-11-29T02:08:36Z'
+    updated_at: '2026-11-29T02:17:03Z'
+    display_title: Merge unified parent-child task interfaces into main
+    workflow_id: 419694238
+  failure_class: dependency
+  logs_available: true
+  ingested_at: '2026-11-29T09:14:24Z'
+- id: CalvinMagezi__hq
+  repo: CalvinMagezi/hq
+  html_url: https://github.com/CalvinMagezi/hq
+  description: 'HQ: local-first AI agent hub. One Rust binary, markdown vault, supervises
+    coding agents. Discord, Telegram, web, terminal.'
+  default_branch: main
+  head_sha: 2900176cfa0723412069c00ca197b8cacb622c4c
+  pushed_at: '2026-11-29T09:10:39Z'
+  archived: false
+  stargazers_count: 2
+  language: Rust
+  topics:
+  - agent-orchestration
+  - ai-agents
+  - coding-agents
+  - discord-bot
+  - local-first
+  - mcp
+  - rust
+  - self-hosted
+  - telegram-bot
+  is_bot: true
+  workflows:
+  - .github/workflows/android-app.yml
+  - .github/workflows/android-withdraw.yml
+  - .github/workflows/android.yml
+  - .github/workflows/auto-promote.yml
+  - .github/workflows/ci.yml
+  - .github/workflows/desktop-release.yml
+  - .github/workflows/desktop.yml
+  - .github/workflows/docker.yml
+  - .github/workflows/pages.yml
+  - .github/workflows/promote.yml
+  - .github/workflows/publish-npm.yml
+  - .github/workflows/release.yml
+  - .github/workflows/search-canary.yml
+  - .github/workflows/suite-size.yml
+  - .github/workflows/windows-lite.yml
+  last_run:
+    id: 46244017812
+    name: Docker
+    path: .github/workflows/docker.yml
+    conclusion: failure
+    status: completed
+    event: workflow_run
+    head_sha: 660d6e06f48720130a216fb82b5a6fb0cdd3196f
+    head_branch: main
+    html_url: https://github.com/CalvinMagezi/hq/actions/runs/46244017812
+    created_at: '2026-11-29T08:44:21Z'
+    updated_at: '2026-11-29T08:46:50Z'
+    display_title: Docker
+    workflow_id: 375988303
+  failure_class: timeout
+  logs_available: true
+  ingested_at: '2026-11-29T09:14:11Z'
+- id: Chinmay-KB__wp_pivot_flutter
+  repo: Chinmay-KB/wp_pivot_flutter
+  html_url: https://github.com/Chinmay-KB/wp_pivot_flutter
+  description: A Windows Phone Style Pivot Tab Bar implementation in Flutter
+  default_branch: master
+  head_sha: 11597a4d31743d4c0ffd2a7c1d3a0bb2590ee920
+  pushed_at: '2026-11-29T09:06:59Z'
+  archived: false
+  stargazers_count: 19
+  language: Python
+  topics:
+  - flutter
+  is_bot: false
+  workflows:
+  - .github/workflows/flutter.yml
+  - .github/workflows/research-site.yml
+  last_run:
+    id: 46245792453
+    name: Research site
+    path: .github/workflows/research-site.yml
+    conclusion: failure
+    status: completed
+    event: push
+    head_sha: 11597a4d31743d4c0ffd2a7c1d3a0bb2590ee920
+    head_branch: master
+    html_url: https://github.com/Chinmay-KB/wp_pivot_flutter/actions/runs/46245792453
+    created_at: '2026-11-29T09:06:57Z'
+    updated_at: '2026-11-29T09:07:29Z'
+    display_title: Bring WpSlider through the testbench (#113) (#116)
+    workflow_id: 344117826
+  failure_class: missing_secret
+  logs_available: true
+  ingested_at: '2026-11-29T09:15:10Z'
+- id: Dominic789654__awesome-deepseek-harness
+  repo: Dominic789654/awesome-deepseek-harness
+  html_url: https://github.com/Dominic789654/awesome-deepseek-harness
+  description: 'A curated list of plugins, skills, MCP servers, patch/profile layers,
+    orchestrators & UIs for DeepSeek Harness (DSH). Visualization · PPT · Coding ·
+    Agents · Loops (auto-research) and more. #dsh'
+  default_branch: main
+  head_sha: 02f23d9f07626049d5036ccea06604076e9955f4
+  pushed_at: '2026-11-29T09:00:58Z'
+  archived: false
+  stargazers_count: 447
+  language: TypeScript
+  topics:
+  - agent
+  - awesome-list
+  - deepseek
+  - dsh
+  - llm
+  - mcp
+  - plugins
+  - typescript
+  is_bot: false
+  workflows:
+  - .github/workflows/check-duplicates.yml
+  - .github/workflows/star-history.yml
+  - .github/workflows/validate-pr.yml
+  last_run:
+    id: 46244287859
+    name: Star History
+    path: .github/workflows/star-history.yml
+    conclusion: failure
+    status: completed
+    event: schedule
+    head_sha: e1112d979cb1d84b1e5443a4ef1d2e1fb4624b96
+    head_branch: main
+    html_url: https://github.com/Dominic789654/awesome-deepseek-harness/actions/runs/46244287859
+    created_at: '2026-11-29T08:47:47Z'
+    updated_at: '2026-11-29T08:47:59Z'
+    display_title: Star History
+    workflow_id: 337571766
+  failure_class: environment
+  logs_available: true
+  ingested_at: '2026-11-29T09:14:28Z'
+- id: IoannesC__Lego-Suite
+  repo: IoannesC/Lego-Suite
+  html_url: https://github.com/IoannesC/Lego-Suite
+  description: LeGO Suite is the comprehensive suite for the Lenovo Legion Go on Linux
+  default_branch: main
+  head_sha: a7224e35bf96552f366d4f4212b59992d8179e48
+  pushed_at: '2026-11-29T09:12:04Z'
+  archived: false
+  stargazers_count: 5
+  language: Python
+  topics: []
+  is_bot: false
+  workflows:
+  - .github/workflows/release.yml
+  last_run:
+    id: 46246214382
+    name: Release
+    path: .github/workflows/release.yml
+    conclusion: failure
+    status: completed
+    event: push
+    head_sha: a7224e35bf96552f366d4f4212b59992d8179e48
+    head_branch: main
+    html_url: https://github.com/IoannesC/Lego-Suite/actions/runs/46246214382
+    created_at: '2026-11-29T09:12:06Z'
+    updated_at: '2026-11-29T09:12:24Z'
+    display_title: Readme installation routes and versions/Rutas de instalación y
+      versio…
+    workflow_id: 417249552
+  failure_class: typecheck
+  logs_available: true
+  ingested_at: '2026-11-29T09:14:33Z'
+- id: ProxyScrape__free-proxy-list
+  repo: ProxyScrape/free-proxy-list
+  html_url: https://github.com/ProxyScrape/free-proxy-list
+  description: Free HTTP, HTTPS, SOCKS4 & SOCKS5 proxy list. ~22k proxies across 90+
+    countries, refreshed every 5 minutes from the ProxyScrape v4 API. TXT, JSON &
+    CSV.
+  default_branch: main
+  head_sha: 881960fdf55615762e0fba5907afe847a5f1935a
+  pushed_at: '2026-11-29T09:10:20Z'
+  archived: false
+  stargazers_count: 242
+  language: Python
+  topics:
+  - api
+  - free-proxy
+  - free-proxy-list
+  - fresh-proxies
+  - github-actions
+  - http
+  - http-proxy
+  - https-proxy
+  - jsdelivr
+  - proxies
+  - proxies-list
+  - proxy
+  - proxy-list
+  - proxy-scraper
+  - proxyscrape
+  - socks
+  - socks4
+  - socks4-proxy
+  - socks5
+  - socks5-proxy
+  is_bot: false
+  workflows:
+  - .github/workflows/update.yml
+  last_run:
+    id: 26565899915
+    name: Update proxy list
+    path: .github/workflows/update.yml
+    conclusion: failure
+    status: completed
+    event: push
+    head_sha: 676edc056bbf6e08cc893562426f62a1f5d636a2
+    head_branch: main
+    html_url: https://github.com/ProxyScrape/free-proxy-list/actions/runs/26565899915
+    created_at: '2026-05-28T09:15:57Z'
+    updated_at: '2026-05-28T09:16:35Z'
+    display_title: 'feat(script): per-country protocol subshards'
+    workflow_id: 284509086
+  failure_class: unknown
+  logs_available: false
+  ingested_at: '2026-11-29T09:14:39Z'
+- id: Stephanie0i__violet-evergarden-bot
+  repo: Stephanie0i/violet-evergarden-bot
+  html_url: https://github.com/Stephanie0i/violet-evergarden-bot
+  description: 'A Discord bot that acts like a thoughtful community member: she chats,
+    writes letters, welcomes and verifies newcomers, moderates, and can stay in voice
+    24/7.'
+  default_branch: main
+  head_sha: 1092f4aea0c86edba59d1f47e5bbb7f5786cf830
+  pushed_at: '2026-11-29T08:46:16Z'
+  archived: false
+  stargazers_count: 1
+  language: Python
+  topics:
+  - chatbot
+  - discord-bot
+  - discord-py
+  - giveaway-bot
+  - llm
+  - moderation
+  - python
+  - verification
+  - violet-evergarden
+  is_bot: true
+  workflows:
+  - .github/workflows/tests.yml
+  last_run:
+    id: 46244172860
+    name: tests
+    path: .github/workflows/tests.yml
+    conclusion: failure
+    status: completed
+    event: push
+    head_sha: 1092f4aea0c86edba59d1f47e5bbb7f5786cf830
+    head_branch: main
+    html_url: https://github.com/Stephanie0i/violet-evergarden-bot/actions/runs/46244172860
+    created_at: '2026-11-29T08:46:18Z'
+    updated_at: '2026-11-29T08:46:28Z'
+    display_title: Add files via upload
+    workflow_id: 405132893
+  failure_class: dependency
+  logs_available: true
+  ingested_at: '2026-11-29T09:14:09Z'
+- id: appujet__Wave-Music
+  repo: appujet/Wave-Music
+  html_url: https://github.com/appujet/Wave-Music
+  description: WaveMusic is a discord music bot base in (Shoukaku)
+  default_branch: main
+  head_sha: 79b59aa44e0d3a29e4644c2ace50539260ba96c8
+  pushed_at: '2024-06-15T19:06:19Z'
+  archived: false
+  stargazers_count: 202
+  language: JavaScript
+  topics:
+  - discod-bots
+  - discord-bot
+  - discord-bots
+  - discord-music-bot
+  - discord-music-bot-24-7
+  - lavalink
+  - lavalink-music
+  - lavalink-musicbot
+  - music-bot
+  - shoukaku
+  - slash-commands
+  - spotify
+  - wavemusic
+  is_bot: true
+  workflows:
+  - .github/workflows/codeql-analysis.yml
+  last_run:
+    id: 23980412373
+    name: CodeQL
+    path: .github/workflows/codeql-analysis.yml
+    conclusion: failure
+    status: completed
+    event: schedule
+    head_sha: 79b59aa44e0d3a29e4644c2ace50539260ba96c8
+    head_branch: main
+    html_url: https://github.com/appujet/Wave-Music/actions/runs/23980412373
+    created_at: '2026-04-04T14:02:21Z'
+    updated_at: '2026-11-28T15:33:22Z'
+    display_title: CodeQL
+    workflow_id: 24822881
+  failure_class: unknown
+  logs_available: false
+  ingested_at: '2026-11-29T09:14:17Z'
+- id: bemoshiur__OmniRank
+  repo: bemoshiur/OmniRank
+  html_url: https://github.com/bemoshiur/OmniRank
+  description: OmniRank — the SEO/AEO/GEO auditor that runs inside your repo. Audits
+    any site across search, answer and generative-engine gates, resolves each finding
+    to the source file that owns it, and shows the diff that fixes it. Generates llms.txt
+    + facts.json. Claude Code plugin + CLI.
+  default_branch: main
+  head_sha: 72af1cd937a5864ed1c208dc22af0fcd8dd29cee
+  pushed_at: '2026-11-29T09:10:58Z'
+  archived: false
+  stargazers_count: 14
+  language: Python
+  topics:
+  - aeo
+  - ai-search
+  - answer-engine-optimization
+  - claude-code
+  - claude-skills
+  - codemod
+  - cursor
+  - developer-tools
+  - generative-engine-optimization
+  - geo
+  - json-ld
+  - llm-seo
+  - llms-txt
+  - schema-org
+  - seo
+  - seo-tools
+  - site-audit
+  - static-analysis
+  - structured-data
+  - technical-seo
+  is_bot: false
+  workflows:
+  - .github/workflows/ci.yml
+  - .github/workflows/release.yml
+  last_run:
+    id: 46246123684
+    name: CI
+    path: .github/workflows/ci.yml
+    conclusion: failure
+    status: completed
+    event: push
+    head_sha: 72af1cd937a5864ed1c208dc22af0fcd8dd29cee
+    head_branch: main
+    html_url: https://github.com/bemoshiur/OmniRank/actions/runs/46246123684
+    created_at: '2026-11-29T09:11:00Z'
+    updated_at: '2026-11-29T09:13:31Z'
+    display_title: 'test(track): compare directory listings in sorted order (Linux
+      CI ret…'
+    workflow_id: 325822627
+  failure_class: dependency
+  logs_available: true
+  ingested_at: '2026-11-29T09:15:13Z'
+- id: cloudbadal007__foundry-ontology-open
+  repo: cloudbadal007/foundry-ontology-open
+  html_url: https://github.com/cloudbadal007/foundry-ontology-open
+  description: Open-source implementation of Palantir Foundry's Ontology architecture
+    with OWL/SHACL export bridge
+  default_branch: master
+  head_sha: b578b7899dc06f075c55a3abcc87586180264f2e
+  pushed_at: '2026-11-29T09:07:53Z'
+  archived: false
+  stargazers_count: 124
+  language: Python
+  topics: []
+  is_bot: false
+  workflows:
+  - .github/workflows/ci.yml
+  last_run:
+    id: 46245871249
+    name: CI
+    path: .github/workflows/ci.yml
+    conclusion: failure
+    status: completed
+    event: push
+    head_sha: b578b7899dc06f075c55a3abcc87586180264f2e
+    head_branch: master
+    html_url: https://github.com/cloudbadal007/foundry-ontology-open/actions/runs/46245871249
+    created_at: '2026-11-29T09:07:55Z'
+    updated_at: '2026-11-29T09:08:43Z'
+    display_title: 'Fix README: import PropertyType and align link type name with
+      examples'
+    workflow_id: 249694162
+  failure_class: dependency
+  logs_available: true
+  ingested_at: '2026-11-29T09:15:08Z'
+- id: feixiao__ai
+  repo: feixiao/ai
+  html_url: https://github.com/feixiao/ai
+  description: All in AI
+  default_branch: main
+  head_sha: 2420613c5110c87a2a8388faad99f69bb4395649
+  pushed_at: '2026-11-29T09:11:50Z'
+  archived: false
+  stargazers_count: 4
+  language: Python
+  topics: []
+  is_bot: false
+  workflows:
+  - .github/workflows/multimodal_ci.yml
+  last_run:
+    id: 46246196389
+    name: Multimodal Engineering & Autoresearch CI
+    path: .github/workflows/multimodal_ci.yml
+    conclusion: failure
+    status: completed
+    event: push
+    head_sha: 2420613c5110c87a2a8388faad99f69bb4395649
+    head_branch: main
+    html_url: https://github.com/feixiao/ai/actions/runs/46246196389
+    created_at: '2026-11-29T09:11:52Z'
+    updated_at: '2026-11-29T09:12:05Z'
+    display_title: 'docs: add LM Studio DFlash2 troubleshooting guide and organize
+      Splash…'
+    workflow_id: 401174713
+  failure_class: environment
+  logs_available: true
+  ingested_at: '2026-11-29T09:14:35Z'
+- id: galnir__Master-Bot
+  repo: galnir/Master-Bot
+  html_url: https://github.com/galnir/Master-Bot
+  description: A Discord music bot and dashboard with slash commands, playlist support,
+    Spotify, music quiz, saved playlists, lyrics, gifs and more
+  default_branch: main
+  head_sha: cb023bee70d6d96b4692b35c4dc49051f58e9fba
+  pushed_at: '2024-02-16T19:03:03Z'
+  archived: false
+  stargazers_count: 495
+  language: TypeScript
+  topics:
+  - bot
+  - discord
+  - discord-js
+  - discord-music-bot
+  - javascript
+  - music
+  - music-bot
+  - nodejs
+  - spotify
+  - spotify-bot
+  - typescript
+  is_bot: true
+  workflows:
+  - .github/workflows/main.yml
+  last_run:
+    id: 35148808270
+    name: CI
+    path: .github/workflows/main.yml
+    conclusion: failure
+    status: completed
+    event: pull_request
+    head_sha: d7a0940a2500829c9d375bba83f70030069f1a16
+    head_branch: main
+    html_url: https://github.com/galnir/Master-Bot/actions/runs/35148808270
+    created_at: '2026-09-16T20:48:57Z'
+    updated_at: '2026-09-17T03:23:34Z'
+    display_title: 🚀 Master-Bot Unified Architecture, Lavalink v4 Audio Engine, Dual
+      DB/Redis Fallbacks & Agent Ecosystem
+    workflow_id: 36240016
+  failure_class: unknown
+  logs_available: false
+  ingested_at: '2026-11-29T09:14:21Z'
+- id: greys-bots__sheep
+  repo: greys-bots/sheep
+  html_url: https://github.com/greys-bots/sheep
+  description: A simple color bot for Discord
+  default_branch: master
+  head_sha: c5a88f33062ef53154db2cf1b0afd1662cb624c6
+  pushed_at: '2025-05-25T23:06:23Z'
+  archived: false
+  stargazers_count: 21
+  language: JavaScript
+  topics:
+  - bot
+  - discord
+  - discord-bot
+  is_bot: true
+  workflows:
+  - .github/workflows/project.yml
+  last_run:
+    id: 21522235263
+    name: Add issue to project
+    path: .github/workflows/project.yml
+    conclusion: failure
+    status: completed
+    event: issues
+    head_sha: c5a88f33062ef53154db2cf1b0afd1662cb624c6
+    head_branch: master
+    html_url: https://github.com/greys-bots/sheep/actions/runs/21522235263
+    created_at: '2026-01-30T16:07:02Z'
+    updated_at: '2026-11-20T02:54:51Z'
+    display_title: Sheep not working and website down?
+    workflow_id: 15422445
+  failure_class: unknown
+  logs_available: false
+  ingested_at: '2026-11-29T09:14:15Z'
+- id: m1guelpf__chatgpt-telegram
+  repo: m1guelpf/chatgpt-telegram
+  html_url: https://github.com/m1guelpf/chatgpt-telegram
+  description: Run your own GPTChat Telegram bot, with a single command!
+  default_branch: main
+  head_sha: 7860003eaf60ea191838f039f72184ca297284e3
+  pushed_at: '2023-04-10T07:55:38Z'
+  archived: false
+  stargazers_count: 3873
+  language: Go
+  topics:
+  - gpt-3
+  - gptchat
+  - openai
+  - telegram-bot
+  is_bot: true
+  workflows:
+  - .github/workflows/build.yaml
+  - .github/workflows/release.yaml
+  - .github/workflows/test.yaml
+  last_run:
+    id: 36796754340
+    name: Build
+    path: .github/workflows/build.yaml
+    conclusion: failure
+    status: completed
+    event: pull_request
+    head_sha: 2593c7225d2fa4d95f1d7fab38f6ed91f8961fb8
+    head_branch: main
+    html_url: https://github.com/m1guelpf/chatgpt-telegram/actions/runs/36796754340
+    created_at: '2026-10-01T00:33:16Z'
+    updated_at: '2026-10-31T00:37:34Z'
+    display_title: pro
+    workflow_id: 42179165
+  failure_class: unknown
+  logs_available: false
+  ingested_at: '2026-11-29T09:14:18Z'
+- id: safzanpirani__dejavu
+  repo: safzanpirani/dejavu
+  html_url: https://github.com/safzanpirani/dejavu
+  description: Agent-first local search for coding-agent transcripts and project memory
+  default_branch: main
+  head_sha: 09ba5d8364d90934dd9e98f3641a32c40701269f
+  pushed_at: '2026-11-29T09:07:48Z'
+  archived: false
+  stargazers_count: 1
+  language: Rust
+  topics:
+  - agent-memory
+  - bun
+  - claude-code
+  - codex
+  - opencode
+  is_bot: false
+  workflows:
+  - .github/workflows/ci.yml
+  - .github/workflows/release.yml
+  last_run:
+    id: 46245865289
+    name: CI
+    path: .github/workflows/ci.yml
+    conclusion: failure
+    status: completed
+    event: push
+    head_sha: 09ba5d8364d90934dd9e98f3641a32c40701269f
+    head_branch: main
+    html_url: https://github.com/safzanpirani/dejavu/actions/runs/46245865289
+    created_at: '2026-11-29T09:07:50Z'
+    updated_at: '2026-11-29T09:09:16Z'
+    display_title: 'README: install from the release binary; npm package is not published…'
+    workflow_id: 373083946
+  failure_class: environment
+  logs_available: true
+  ingested_at: '2026-11-29T09:14:26Z'
+- id: shinmentakezo07__wiwia
+  repo: shinmentakezo07/wiwia
+  html_url: https://github.com/shinmentakezo07/wiwia
+  description: ''
+  default_branch: main
+  head_sha: cc379ec2a145f6ce703d7ade4402077edd9df444
+  pushed_at: '2026-11-29T09:11:44Z'
+  archived: false
+  stargazers_count: 4
+  language: Python
+  topics: []
+  is_bot: false
+  workflows:
+  - .github/workflows/ci.yml
+  last_run:
+    id: 46246189247
+    name: ci
+    path: .github/workflows/ci.yml
+    conclusion: failure
+    status: completed
+    event: push
+    head_sha: cc379ec2a145f6ce703d7ade4402077edd9df444
+    head_branch: main
+    html_url: https://github.com/shinmentakezo07/wiwia/actions/runs/46246189247
+    created_at: '2026-11-29T09:11:47Z'
+    updated_at: '2026-11-29T09:13:57Z'
+    display_title: Select the backend from WIWI_BACKEND everywhere it is launched
+    workflow_id: 392988572
+  failure_class: dependency
+  logs_available: true
+  ingested_at: '2026-11-29T09:14:37Z'
+- id: stackblitz__bolt.new
+  repo: stackblitz/bolt.new
+  html_url: https://github.com/stackblitz/bolt.new
+  description: 'Prompt, run, edit, and deploy full-stack web applications. -- bolt.new
+    -- Help Center: https://support.bolt.new/ -- Community Support: https://discord.com/invite/stackblitz'
+  default_branch: main
+  head_sha: eda10b121221b30825a4c16eec5da1fd3eb1eb99
+  pushed_at: '2024-12-17T06:29:27Z'
+  archived: false
+  stargazers_count: 16615
+  language: TypeScript
+  topics:
+  - ai-playground
+  - anthropic
+  - chatbot
+  - webcontainers-api
+  is_bot: true
+  workflows:
+  - .github/workflows/ci.yaml
+  - .github/workflows/semantic-pr.yaml
+  last_run:
+    id: 25124094111
+    name: Semantic Pull Request
+    path: .github/workflows/semantic-pr.yaml
+    conclusion: failure
+    status: completed
+    event: pull_request_target
+    head_sha: 2e254ac19a696394030601bc602f54945b12bfc4
+    head_branch: main
+    html_url: https://github.com/stackblitz/bolt.new/actions/runs/25124094111
+    created_at: '2026-04-29T17:33:51Z'
+    updated_at: '2026-04-29T17:34:05Z'
+    display_title: Update fork
+    workflow_id: 119347846
+  failure_class: unknown
+  logs_available: false
+  ingested_at: '2026-11-29T09:14:19Z'
+- id: tageecc__coding-plan-rank
+  repo: tageecc/coding-plan-rank
+  html_url: https://github.com/tageecc/coding-plan-rank
+  description: AI 编程 Agent 套餐价格、重置周期与用量比较 · 人民币计价 · 每日自动更新 | AI coding agent plans,
+    usage & CNY pricing
+  default_branch: main
+  head_sha: 0011bc8b191a033928291b45d4670d5e9be5d541
+  pushed_at: '2026-11-29T08:54:06Z'
+  archived: false
+  stargazers_count: 1
+  language: JavaScript
+  topics:
+  - ai-coding
+  - awesome-list
+  - claude-code
+  - codex
+  - coding-agent
+  - coding-plan
+  - comparison
+  - cursor
+  - github-copilot
+  - pricing
+  is_bot: true
+  workflows:
+  - .github/workflows/test.yml
+  - .github/workflows/update.yml
+  last_run:
+    id: 46244757751
+    name: Daily official plan update
+    path: .github/workflows/update.yml
+    conclusion: failure
+    status: completed
+    event: schedule
+    head_sha: c476a69c0759a06c52874bdbe5ae8d04c01a08ab
+    head_branch: main
+    html_url: https://github.com/tageecc/coding-plan-rank/actions/runs/46244757751
+    created_at: '2026-11-29T08:53:47Z'
+    updated_at: '2026-11-29T08:54:11Z'
+    display_title: Daily official plan update
+    workflow_id: 426600529
+  failure_class: environment
+  logs_available: true
+  ingested_at: '2026-11-29T09:14:30Z'
+- id: tatsu-lab__gpt_paper_assistant
+  repo: tatsu-lab/gpt_paper_assistant
+  html_url: https://github.com/tatsu-lab/gpt_paper_assistant
+  description: GPT4 based personalized ArXiv paper assistant bot
+  default_branch: main
+  head_sha: 5fbf2459ef6b95ea0da0baf5ec6a4083f15bcc5d
+  pushed_at: '2024-03-26T22:19:01Z'
+  archived: false
+  stargazers_count: 553
+  language: Python
+  topics:
+  - arxiv
+  - gpt
+  - research
+  is_bot: true
+  workflows:
+  - .github/workflows/cron_runs.yaml
+  - .github/workflows/publish_md_test.yml
+  last_run:
+    id: 28031242201
+    name: Run daily arxiv
+    path: .github/workflows/cron_runs.yaml
+    conclusion: failure
+    status: completed
+    event: schedule
+    head_sha: 5fbf2459ef6b95ea0da0baf5ec6a4083f15bcc5d
+    head_branch: main
+    html_url: https://github.com/tatsu-lab/gpt_paper_assistant/actions/runs/28031242201
+    created_at: '2026-06-23T13:51:16Z'
+    updated_at: '2026-06-23T13:51:25Z'
+    display_title: Run daily arxiv
+    workflow_id: 75973488
+  failure_class: unknown
+  logs_available: false
+  ingested_at: '2026-11-29T09:14:31Z'
+- id: zero-0002__webrtc-stats-cli
+  repo: zero-0002/webrtc-stats-cli
+  html_url: https://github.com/zero-0002/webrtc-stats-cli
+  description: ''
+  default_branch: main
+  head_sha: 564b824ba354b2a0a87b22184d1a1f0784b61eec
+  pushed_at: '2026-11-29T09:08:49Z'
+  archived: false
+  stargazers_count: 4
+  language: Python
+  topics: []
+  is_bot: false
+  workflows:
+  - .github/workflows/build.yml
+  - .github/workflows/publish.yml
+  last_run:
+    id: 46245943727
+    name: Build
+    path: .github/workflows/build.yml
+    conclusion: failure
+    status: completed
+    event: push
+    head_sha: 564b824ba354b2a0a87b22184d1a1f0784b61eec
+    head_branch: main
+    html_url: https://github.com/zero-0002/webrtc-stats-cli/actions/runs/46245943727
+    created_at: '2026-11-29T09:08:51Z'
+    updated_at: '2026-11-29T09:09:14Z'
+    display_title: 'Merge pull request #16 from zero-0002/claude/build-errors-tlxcd4'
+    workflow_id: 334988500
+  failure_class: dependency
+  logs_available: true
+  ingested_at: '2026-11-29T09:14:42Z'
+seed:
+  verified_at: '2026-11-29T09:14:42Z'
+  method: 'GitHub REST API: latest completed default-branch Actions run of a still-present
+    workflow concluded failure'
+  note: Real public repos only. failure_class is a log heuristic; unknown means logs
+    were missing or uninformative. Re-checked at ingest time; repos that had flipped
+    to success were dropped.
